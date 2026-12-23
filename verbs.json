@@ -1,0 +1,906 @@
+{
+  "pronouns": [
+    "yo",
+    "tú",
+    "él/ella/Ud.",
+    "nosotros",
+    "vosotros",
+    "ellos/Uds."
+  ],
+  "tenseNames": {
+    "presente": {
+      "es": "Presente",
+      "ru": "Настоящее время"
+    },
+    "indefinido": {
+      "es": "Pretérito Indefinido",
+      "ru": "Простое прошедшее (завершённое)"
+    },
+    "imperfecto": {
+      "es": "Pretérito Imperfecto",
+      "ru": "Прошедшее длительное / повторяющееся"
+    },
+    "futuro": {
+      "es": "Futuro Simple",
+      "ru": "Простое будущее время"
+    }
+  },
+  "verbs": [
+    {
+      "inf": "hablar",
+      "trans": "говорить",
+      "type": "reg",
+      "refl": false,
+      "tenses": {
+        "presente": [
+          "hablo",
+          "hablas",
+          "habla",
+          "hablamos",
+          "habláis",
+          "hablan"
+        ],
+        "indefinido": [
+          "hablé",
+          "hablaste",
+          "habló",
+          "hablamos",
+          "hablasteis",
+          "hablaron"
+        ],
+        "imperfecto": [
+          "hablaba",
+          "hablabas",
+          "hablaba",
+          "hablábamos",
+          "hablabais",
+          "hablaban"
+        ],
+        "futuro": [
+          "hablaré",
+          "hablarás",
+          "hablará",
+          "hablaremos",
+          "hablaréis",
+          "hablarán"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Yo {blank} español todos los días.",
+            "ru": "Я говорю по-испански каждый день."
+          },
+          {
+            "es": "Tú {blank} muy rápido.",
+            "ru": "Ты говоришь очень быстро."
+          },
+          {
+            "es": "Ella {blank} por teléfono.",
+            "ru": "Она говорит по телефону."
+          },
+          {
+            "es": "Nosotros {blank} en clase.",
+            "ru": "Мы говорим на уроке."
+          },
+          {
+            "es": "Vosotros {blank} con el profesor.",
+            "ru": "Вы говорите с преподавателем."
+          },
+          {
+            "es": "Ellos {blank} mucho.",
+            "ru": "Они много говорят."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Ayer yo {blank} con María.",
+            "ru": "Вчера я поговорил с Марией."
+          },
+          {
+            "es": "¿Tú {blank} con el médico?",
+            "ru": "Ты говорил с врачом?"
+          },
+          {
+            "es": "Él {blank} en la reunión.",
+            "ru": "Он выступил на собрании."
+          },
+          {
+            "es": "Nosotros {blank} toda la tarde.",
+            "ru": "Мы проговорили весь вечер."
+          },
+          {
+            "es": "Vosotros {blank} ayer.",
+            "ru": "Вы поговорили вчера."
+          },
+          {
+            "es": "Ellos {blank} muy bien.",
+            "ru": "Они очень хорошо выступили."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "De niño yo {blank} mucho.",
+            "ru": "В детстве я много говорил."
+          },
+          {
+            "es": "Antes tú {blank} francés.",
+            "ru": "Раньше ты говорил по-французски."
+          },
+          {
+            "es": "Ella siempre {blank} bajo.",
+            "ru": "Она всегда говорила тихо."
+          },
+          {
+            "es": "Nosotros {blank} cada domingo.",
+            "ru": "Мы разговаривали каждое воскресенье."
+          },
+          {
+            "es": "Vosotros {blank} sin parar.",
+            "ru": "Вы говорили без остановки."
+          },
+          {
+            "es": "Ellos {blank} en voz alta.",
+            "ru": "Они говорили вслух."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "Mañana yo {blank} contigo.",
+            "ru": "Завтра я поговорю с тобой."
+          },
+          {
+            "es": "¿Tú {blank} con ellos?",
+            "ru": "Ты поговоришь с ними?"
+          },
+          {
+            "es": "Él {blank} en el evento.",
+            "ru": "Он выступит на мероприятии."
+          },
+          {
+            "es": "Nosotros {blank} mañana.",
+            "ru": "Мы поговорим завтра."
+          },
+          {
+            "es": "Vosotros {blank} en inglés.",
+            "ru": "Вы будете говорить по-английски."
+          },
+          {
+            "es": "Ellos {blank} pronto.",
+            "ru": "Они скоро поговорят."
+          }
+        ]
+      }
+    },
+    {
+      "inf": "ser",
+      "trans": "быть (постоянный признак)",
+      "type": "irreg",
+      "refl": false,
+      "tenses": {
+        "presente": [
+          "soy*",
+          "eres*",
+          "es*",
+          "somos*",
+          "sois*",
+          "son*"
+        ],
+        "indefinido": [
+          "fui*",
+          "fuiste*",
+          "fue*",
+          "fuimos*",
+          "fuisteis*",
+          "fueron*"
+        ],
+        "imperfecto": [
+          "era*",
+          "eras*",
+          "era*",
+          "éramos*",
+          "erais*",
+          "eran*"
+        ],
+        "futuro": [
+          "seré",
+          "serás",
+          "será",
+          "seremos",
+          "seréis",
+          "serán"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Yo {blank} de Madrid.",
+            "ru": "Я из Мадрида."
+          },
+          {
+            "es": "Tú {blank} muy amable.",
+            "ru": "Ты очень добрый."
+          },
+          {
+            "es": "Ella {blank} arquitecta.",
+            "ru": "Она архитектор."
+          },
+          {
+            "es": "Nosotros {blank} amigos.",
+            "ru": "Мы друзья."
+          },
+          {
+            "es": "Vosotros {blank} estudiantes.",
+            "ru": "Вы студенты."
+          },
+          {
+            "es": "Ellos {blank} de España.",
+            "ru": "Они из Испании."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Yo {blank} el primero en llegar.",
+            "ru": "Я пришёл первым."
+          },
+          {
+            "es": "Tú {blank} muy valiente.",
+            "ru": "Ты был очень смелым."
+          },
+          {
+            "es": "Aquel concierto {blank} increíble.",
+            "ru": "Тот концерт был потрясающим."
+          },
+          {
+            "es": "Nosotros {blank} testigos.",
+            "ru": "Мы были свидетелями."
+          },
+          {
+            "es": "Vosotros {blank} los ganadores.",
+            "ru": "Вы стали победителями."
+          },
+          {
+            "es": "Ellos {blank} los autores.",
+            "ru": "Они были авторами."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "Cuando era joven, yo {blank} tímido.",
+            "ru": "Когда я был молодым, я был застенчивым."
+          },
+          {
+            "es": "Tú {blank} muy puntual.",
+            "ru": "Ты был очень пунктуальным."
+          },
+          {
+            "es": "La casa {blank} grande.",
+            "ru": "Дом был большим."
+          },
+          {
+            "es": "Nosotros {blank} vecinos.",
+            "ru": "Мы были соседями."
+          },
+          {
+            "es": "Vosotros {blank} inseparables.",
+            "ru": "Вы были неразлучны."
+          },
+          {
+            "es": "Ellos {blank} muy jóvenes.",
+            "ru": "Они были очень молодыми."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "Algún día yo {blank} médico.",
+            "ru": "Когда-нибудь я стану врачом."
+          },
+          {
+            "es": "Tú {blank} un gran líder.",
+            "ru": "Ты будешь отличным лидером."
+          },
+          {
+            "es": "Esto {blank} difícil.",
+            "ru": "Это будет сложно."
+          },
+          {
+            "es": "Nosotros {blank} socios.",
+            "ru": "Мы будем партнёрами."
+          },
+          {
+            "es": "Vosotros {blank} bienvenidos.",
+            "ru": "Вам будут рады."
+          },
+          {
+            "es": "Ellos {blank} famosos.",
+            "ru": "Они станут знаменитыми."
+          }
+        ]
+      }
+    },
+    {
+      "inf": "estar",
+      "trans": "быть, находиться",
+      "type": "irreg",
+      "refl": false,
+      "tenses": {
+        "presente": [
+          "estoy*",
+          "estás*",
+          "está*",
+          "estamos",
+          "estáis",
+          "están*"
+        ],
+        "indefinido": [
+          "estuve*",
+          "estuviste*",
+          "estuvo*",
+          "estuvimos*",
+          "estuvisteis*",
+          "estuvieron*"
+        ],
+        "imperfecto": [
+          "estaba",
+          "estabas",
+          "estaba",
+          "estábamos",
+          "estabais",
+          "estaban"
+        ],
+        "futuro": [
+          "estaré",
+          "estarás",
+          "estará",
+          "estaremos",
+          "estaréis",
+          "estarán"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Yo {blank} en casa.",
+            "ru": "Я дома."
+          },
+          {
+            "es": "¿Tú {blank} listo?",
+            "ru": "Ты готов?"
+          },
+          {
+            "es": "El café {blank} caliente.",
+            "ru": "Кофе горячий."
+          },
+          {
+            "es": "Nosotros {blank} cansados.",
+            "ru": "Мы устали."
+          },
+          {
+            "es": "Vosotros {blank} aquí.",
+            "ru": "Вы здесь."
+          },
+          {
+            "es": "Ellos {blank} en la oficina.",
+            "ru": "Они в офисе."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Ayer yo {blank} enfermo.",
+            "ru": "Вчера я болел."
+          },
+          {
+            "es": "¿Dónde {blank} tú?",
+            "ru": "Где ты был?"
+          },
+          {
+            "es": "Él {blank} en París.",
+            "ru": "Он был в Париже."
+          },
+          {
+            "es": "Nosotros {blank} allí dos días.",
+            "ru": "Мы пробыли там два дня."
+          },
+          {
+            "es": "Vosotros {blank} ocupados.",
+            "ru": "Вы были заняты."
+          },
+          {
+            "es": "Ellos {blank} en la fiesta.",
+            "ru": "Они были на вечеринке."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "Cuando llamaste, yo {blank} durmiendo.",
+            "ru": "Когда ты позвонил, я спал."
+          },
+          {
+            "es": "Tú {blank} muy contento.",
+            "ru": "Ты был очень доволен."
+          },
+          {
+            "es": "La puerta {blank} abierta.",
+            "ru": "Дверь была открыта."
+          },
+          {
+            "es": "Nosotros {blank} esperando.",
+            "ru": "Мы ждали."
+          },
+          {
+            "es": "Vosotros {blank} cerca.",
+            "ru": "Вы были рядом."
+          },
+          {
+            "es": "Ellos {blank} de viaje.",
+            "ru": "Они были в поездке."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "Mañana yo {blank} en el hotel.",
+            "ru": "Завтра я буду в отеле."
+          },
+          {
+            "es": "Tú {blank} allí a las cinco.",
+            "ru": "Ты будешь там в пять."
+          },
+          {
+            "es": "Ella {blank} disponible.",
+            "ru": "Она будет на связи."
+          },
+          {
+            "es": "Nosotros {blank} listos.",
+            "ru": "Мы будем готовы."
+          },
+          {
+            "es": "Vosotros {blank} seguros.",
+            "ru": "Вы будете в безопасности."
+          },
+          {
+            "es": "Ellos {blank} en casa.",
+            "ru": "Они будут дома."
+          }
+        ]
+      }
+    },
+    {
+      "inf": "tener",
+      "trans": "иметь",
+      "type": "irreg",
+      "refl": false,
+      "tenses": {
+        "presente": [
+          "tengo*",
+          "tienes*",
+          "tiene*",
+          "tenemos",
+          "tenéis",
+          "tienen*"
+        ],
+        "indefinido": [
+          "tuve*",
+          "tuviste*",
+          "tuvo*",
+          "tuvimos*",
+          "tuvisteis*",
+          "tuvieron*"
+        ],
+        "imperfecto": [
+          "tenía",
+          "tenías",
+          "tenía",
+          "teníamos",
+          "teníais",
+          "tenían"
+        ],
+        "futuro": [
+          "tendré*",
+          "tendrás*",
+          "tendrá*",
+          "tendremos*",
+          "tendréis*",
+          "tendrán*"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Yo {blank} dos hermanos.",
+            "ru": "У меня два брата."
+          },
+          {
+            "es": "¿Tú {blank} tiempo?",
+            "ru": "У тебя есть время?"
+          },
+          {
+            "es": "Ella {blank} razón.",
+            "ru": "Она права."
+          },
+          {
+            "es": "Nosotros {blank} hambre.",
+            "ru": "Мы голодны."
+          },
+          {
+            "es": "Vosotros {blank} suerte.",
+            "ru": "Вам везёт."
+          },
+          {
+            "es": "Ellos {blank} un coche nuevo.",
+            "ru": "У них новая машина."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Ayer yo {blank} un problema.",
+            "ru": "Вчера у меня возникла проблема."
+          },
+          {
+            "es": "Tú {blank} mucha paciencia.",
+            "ru": "У тебя хватило терпения."
+          },
+          {
+            "es": "Él {blank} que salir.",
+            "ru": "Ему пришлось уйти."
+          },
+          {
+            "es": "Nosotros {blank} una idea.",
+            "ru": "У нас появилась идея."
+          },
+          {
+            "es": "Vosotros {blank} éxito.",
+            "ru": "Вы добились успеха."
+          },
+          {
+            "es": "Ellos {blank} un retraso.",
+            "ru": "У них была задержка."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "De niño yo {blank} un perro.",
+            "ru": "В детстве у меня была собака."
+          },
+          {
+            "es": "Tú {blank} el pelo largo.",
+            "ru": "У тебя были длинные волосы."
+          },
+          {
+            "es": "Ella {blank} frío.",
+            "ru": "Ей было холодно."
+          },
+          {
+            "es": "Nosotros {blank} confianza.",
+            "ru": "У нас было доверие."
+          },
+          {
+            "es": "Vosotros {blank} dudas.",
+            "ru": "У вас были сомнения."
+          },
+          {
+            "es": "Ellos {blank} muchas llaves.",
+            "ru": "У них было много ключей."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "Pronto yo {blank} vacaciones.",
+            "ru": "Скоро у меня будет отпуск."
+          },
+          {
+            "es": "Tú {blank} que estudiar.",
+            "ru": "Тебе придётся поучиться."
+          },
+          {
+            "es": "Él {blank} noticias.",
+            "ru": "У него будут новости."
+          },
+          {
+            "es": "Nosotros {blank} cuidado.",
+            "ru": "Мы будем осторожны."
+          },
+          {
+            "es": "Vosotros {blank} otra oportunidad.",
+            "ru": "У вас будет ещё один шанс."
+          },
+          {
+            "es": "Ellos {blank} respuesta.",
+            "ru": "Они получат ответ."
+          }
+        ]
+      }
+    },
+    {
+      "inf": "ir",
+      "trans": "идти, ехать",
+      "type": "irreg",
+      "refl": false,
+      "tenses": {
+        "presente": [
+          "voy*",
+          "vas*",
+          "va*",
+          "vamos*",
+          "vais*",
+          "van*"
+        ],
+        "indefinido": [
+          "fui*",
+          "fuiste*",
+          "fue*",
+          "fuimos*",
+          "fuisteis*",
+          "fueron*"
+        ],
+        "imperfecto": [
+          "iba*",
+          "ibas*",
+          "iba*",
+          "íbamos*",
+          "ibais*",
+          "iban*"
+        ],
+        "futuro": [
+          "iré",
+          "irás",
+          "irá",
+          "iremos",
+          "iréis",
+          "irán"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Yo {blank} al gimnasio.",
+            "ru": "Я иду в спортзал."
+          },
+          {
+            "es": "¿A dónde {blank} tú?",
+            "ru": "Куда ты идёшь?"
+          },
+          {
+            "es": "Ella {blank} en metro.",
+            "ru": "Она едет на метро."
+          },
+          {
+            "es": "Nosotros {blank} juntos.",
+            "ru": "Мы идём вместе."
+          },
+          {
+            "es": "Vosotros {blank} muy deprisa.",
+            "ru": "Вы идёте очень быстро."
+          },
+          {
+            "es": "Ellos {blank} al cine.",
+            "ru": "Они идут в кино."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Ayer yo {blank} al supermercado.",
+            "ru": "Вчера я ходил в супермаркет."
+          },
+          {
+            "es": "Tú {blank} a verla.",
+            "ru": "Ты сходил к ней."
+          },
+          {
+            "es": "Él {blank} a Barcelona.",
+            "ru": "Он уехал в Барселону."
+          },
+          {
+            "es": "Nosotros {blank} a la playa.",
+            "ru": "Мы съездили на пляж."
+          },
+          {
+            "es": "Vosotros {blank} en tren.",
+            "ru": "Вы поехали на поезде."
+          },
+          {
+            "es": "Ellos {blank} muy lejos.",
+            "ru": "Они ушли очень далеко."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "Antes yo {blank} a pie.",
+            "ru": "Раньше я ходил пешком."
+          },
+          {
+            "es": "Tú {blank} cada lunes.",
+            "ru": "Ты ходил каждый понедельник."
+          },
+          {
+            "es": "Ella {blank} al mercado.",
+            "ru": "Она ходила на рынок."
+          },
+          {
+            "es": "Nosotros {blank} de vacaciones.",
+            "ru": "Мы ездили в отпуск."
+          },
+          {
+            "es": "Vosotros {blank} siempre.",
+            "ru": "Вы всегда ходили."
+          },
+          {
+            "es": "Ellos {blank} en autobús.",
+            "ru": "Они ездили на автобусе."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "Mañana yo {blank} al banco.",
+            "ru": "Завтра я пойду в банк."
+          },
+          {
+            "es": "Tú {blank} con nosotros.",
+            "ru": "Ты пойдёшь с нами."
+          },
+          {
+            "es": "Él {blank} a la reunión.",
+            "ru": "Он пойдёт на встречу."
+          },
+          {
+            "es": "Nosotros {blank} en avión.",
+            "ru": "Мы полетим на самолёте."
+          },
+          {
+            "es": "Vosotros {blank} pronto.",
+            "ru": "Вы скоро поедете."
+          },
+          {
+            "es": "Ellos {blank} mañana.",
+            "ru": "Они пойдут завтра."
+          }
+        ]
+      }
+    },
+    {
+      "inf": "llamarse",
+      "trans": "зваться, называться",
+      "type": "reg",
+      "refl": true,
+      "tenses": {
+        "presente": [
+          "me llamo",
+          "te llamas",
+          "se llama",
+          "nos llamamos",
+          "os llamáis",
+          "se llaman"
+        ],
+        "indefinido": [
+          "me llamé",
+          "te llamaste",
+          "se llamó",
+          "nos llamamos",
+          "os llamasteis",
+          "se llamaron"
+        ],
+        "imperfecto": [
+          "me llamaba",
+          "te llamabas",
+          "se llamaba",
+          "nos llamábamos",
+          "os llamabais",
+          "se llamaban"
+        ],
+        "futuro": [
+          "me llamaré",
+          "te llamarás",
+          "se llamará",
+          "nos llamaremos",
+          "os llamaréis",
+          "se llamarán"
+        ]
+      },
+      "sentences": {
+        "presente": [
+          {
+            "es": "Hola, yo {blank} Carlos.",
+            "ru": "Привет, меня зовут Карлос."
+          },
+          {
+            "es": "¿Cómo {blank} tú?",
+            "ru": "Как тебя зовут?"
+          },
+          {
+            "es": "Mi amiga {blank} Sofía.",
+            "ru": "Мою подругу зовут София."
+          },
+          {
+            "es": "Nosotros {blank} «Los Tigres».",
+            "ru": "Мы называемся «Тигры»."
+          },
+          {
+            "es": "¿Cómo {blank} vosotros?",
+            "ru": "Как вас зовут?"
+          },
+          {
+            "es": "Esos perros {blank} Toby y Max.",
+            "ru": "Тех собак зовут Тоби и Макс."
+          }
+        ],
+        "indefinido": [
+          {
+            "es": "Al principio yo {blank} Diego.",
+            "ru": "Сначала меня звали Диего."
+          },
+          {
+            "es": "Tú {blank} igual que tu abuelo.",
+            "ru": "Тебя назвали как дедушку."
+          },
+          {
+            "es": "El proyecto {blank} «Aurora».",
+            "ru": "Проект назвали «Аврора»."
+          },
+          {
+            "es": "Nosotros {blank} así un año.",
+            "ru": "Мы так назывались год."
+          },
+          {
+            "es": "Vosotros {blank} en su honor.",
+            "ru": "Вас назвали в его честь."
+          },
+          {
+            "es": "Ellos {blank} por teléfono.",
+            "ru": "Они созвонились по телефону."
+          }
+        ],
+        "imperfecto": [
+          {
+            "es": "De pequeño yo {blank} «Pippo».",
+            "ru": "В детстве меня звали «Пиппо»."
+          },
+          {
+            "es": "Tú {blank} de otra forma.",
+            "ru": "Тебя звали иначе."
+          },
+          {
+            "es": "La calle {blank} Mayor.",
+            "ru": "Улица называлась Майор."
+          },
+          {
+            "es": "Nosotros {blank} distinto.",
+            "ru": "Мы назывались по-другому."
+          },
+          {
+            "es": "Vosotros {blank} así.",
+            "ru": "Вас так звали."
+          },
+          {
+            "es": "Ellos {blank} igual.",
+            "ru": "Они назывались так же."
+          }
+        ],
+        "futuro": [
+          {
+            "es": "El nuevo club {blank} «Centro».",
+            "ru": "Новый клуб будет называться «Центр»."
+          },
+          {
+            "es": "Tú {blank} como quieras.",
+            "ru": "Тебя будут звать как захочешь."
+          },
+          {
+            "es": "El libro {blank} «El Viaje».",
+            "ru": "Книга будет называться «Путешествие»."
+          },
+          {
+            "es": "Nosotros {blank} «Sol».",
+            "ru": "Мы будем называться «Солнце»."
+          },
+          {
+            "es": "Vosotros {blank} igual.",
+            "ru": "Вас будут звать так же."
+          },
+          {
+            "es": "Ellos {blank} de nuevo.",
+            "ru": "Они снова свяжутся."
+          }
+        ]
+      }
+    }
+  ]
+}
