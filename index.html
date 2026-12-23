@@ -17,6 +17,7 @@
       --danger: #dc2626;
       --irreg-bg: rgba(220, 38, 38, 0.12);
       --irreg-text: #dc2626;
+      --fav: #eab308;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -34,16 +35,22 @@
     .chip.active { background: var(--btn); color: var(--btn-text); }
 
     /* Список глаголов */
-    .verb-card { display: flex; justify-content: space-between; align-items: center; padding: 14px; background: var(--secondary-bg); border-radius: 14px; margin-bottom: 8px; cursor: pointer; }
-    .verb-card:active { opacity: 0.8; }
+    .verb-card { display: flex; justify-content: space-between; align-items: center; padding: 14px; background: var(--secondary-bg); border-radius: 14px; margin-bottom: 8px; cursor: pointer; gap: 10px; }
+    .verb-card:active { opacity: 0.85; }
+    .verb-main { flex: 1; min-width: 0; }
     .verb-title { font-size: 17px; font-weight: 700; }
     .verb-trans { font-size: 13px; color: var(--hint); margin-top: 2px; }
+    .verb-actions { display: flex; align-items: center; gap: 8px; }
     .badge { font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 600; }
     .badge-irreg { background: var(--irreg-bg); color: var(--irreg-text); }
     .badge-reg { background: rgba(22, 163, 74, 0.12); color: var(--success); }
 
+    .fav-btn { border: none; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--hint); padding: 4px; border-radius: 8px; }
+    .fav-btn.active { color: var(--fav); }
+
     /* Детальная карточка */
-    .back-btn { background: none; border: none; color: var(--btn); font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .back-btn { background: none; border: none; color: var(--btn); font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .detail-header { margin-bottom: 16px; }
     .detail-header h2 { font-size: 26px; }
     .detail-header p { color: var(--hint); font-size: 15px; }
@@ -57,6 +64,11 @@
     .form.irreg { color: var(--irreg-text); }
 
     /* Тренажер */
+    .quiz-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .stats-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--secondary-bg); padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+    .stats-reset { border: none; background: transparent; color: var(--hint); font-size: 12px; cursor: pointer; text-decoration: underline; }
+    .tense-select { padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(128,128,128,0.25); background: var(--secondary-bg); color: var(--text); font-size: 13px; font-weight: 600; outline: none; max-width: 100%; }
+
     .quiz-card { background: var(--secondary-bg); border-radius: 16px; padding: 20px; text-align: center; }
     .quiz-meta { font-size: 13px; color: var(--btn); font-weight: 700; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
     .quiz-meta-ru { font-size: 12px; color: var(--hint); margin-bottom: 12px; }
@@ -93,6 +105,7 @@
       <input type="text" id="search" class="search-box" placeholder="Поиск: hablar, говорить..." oninput="renderList()">
       <div class="filters">
         <button class="chip active" onclick="setFilter('all', this)">Все</button>
+        <button class="chip" onclick="setFilter('fav', this)">★ Избранное</button>
         <button class="chip" onclick="setFilter('reg', this)">Правильные</button>
         <button class="chip" onclick="setFilter('irreg', this)">Неправильные</button>
         <button class="chip" onclick="setFilter('refl', this)">Возвратные (-se)</button>
@@ -101,7 +114,10 @@
     </div>
 
     <div id="detail-section" class="hidden">
-      <button class="back-btn" onclick="closeDetail()">← Назад к списку</button>
+      <div class="detail-top">
+        <button class="back-btn" onclick="closeDetail()">← Назад к списку</button>
+        <button class="fav-btn" id="det-fav-btn" onclick="toggleFavorite(currentDetailInf, event)" title="В избранное">★</button>
+      </div>
       <div class="detail-header">
         <h2 id="det-inf"></h2>
         <p id="det-trans"></p>
@@ -112,6 +128,21 @@
 
   <!-- ВКЛАДКА: ТРЕНАЖЕР -->
   <div id="view-quiz" class="hidden">
+    <div class="quiz-topbar">
+      <div class="stats-pill">
+        <span id="q-score">Верно: 0 / 0</span>
+        <span id="q-streak">🔥 0</span>
+        <button class="stats-reset" onclick="resetStats()">Сброс</button>
+      </div>
+      <select class="tense-select" id="q-tense-filter" onchange="onTenseFilterChange()">
+        <option value="all">Все времена</option>
+        <option value="presente">Presente (Настоящее)</option>
+        <option value="indefinido">Pretérito Indefinido</option>
+        <option value="imperfecto">Pretérito Imperfecto</option>
+        <option value="futuro">Futuro Simple</option>
+      </select>
+    </div>
+
     <div class="quiz-card">
       <div class="quiz-meta" id="q-tense">Presente</div>
       <div class="quiz-meta-ru" id="q-tense-ru">Настоящее время</div>
@@ -127,6 +158,9 @@
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    const STORAGE_FAVS = "verbos_es_favs_v1";
+    const STORAGE_STATS = "verbos_es_stats_v1";
 
     const pronouns = ["yo", "tú", "él/ella/Ud.", "nosotros", "vosotros", "ellos/Uds."];
 
@@ -387,7 +421,7 @@
             "Ellos {blank} igual."
           ],
           futuro: [
-            "El equipo {blank} — yo {blank} su capitán.",
+            "El nuevo club {blank} «Centro».",
             "Tú {blank} como quieras.",
             "El libro {blank} «El Viaje».",
             "Nosotros {blank} «Sol».",
@@ -398,12 +432,80 @@
       }
     ];
 
-    // Исправим одно предложение у llamarse.futuro[0], чтобы там был ровно один прочерк
-    verbs[5].sentences.futuro[0] = "El nuevo club {blank} «Centro».";
-
     let currentFilter = 'all';
+    let currentDetailInf = null;
     let quizItem = null;
     let quizAnswered = false;
+    let selectedTenseFilter = 'all';
+
+    let favorites = loadFavorites();
+    let stats = loadStats();
+
+    function loadFavorites() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]"));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_FAVS, JSON.stringify([...favorites]));
+      } catch {}
+    }
+
+    function loadStats() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_STATS) || "{}");
+        return {
+          correct: Number(parsed.correct) || 0,
+          total: Number(parsed.total) || 0,
+          streak: Number(parsed.streak) || 0
+        };
+      } catch {
+        return { correct: 0, total: 0, streak: 0 };
+      }
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_STATS, JSON.stringify(stats));
+      } catch {}
+    }
+
+    function renderStats() {
+      document.getElementById("q-score").textContent = `Верно: ${stats.correct} / ${stats.total}`;
+      document.getElementById("q-streak").textContent = `🔥 ${stats.streak}`;
+    }
+
+    function resetStats() {
+      haptic('light');
+      stats = { correct: 0, total: 0, streak: 0 };
+      saveStats();
+      renderStats();
+    }
+
+    function toggleFavorite(inf, event) {
+      if (event) event.stopPropagation();
+      if (!inf) return;
+      haptic('light');
+      if (favorites.has(inf)) {
+        favorites.delete(inf);
+      } else {
+        favorites.add(inf);
+      }
+      saveFavorites();
+      renderList();
+      if (currentDetailInf === inf) {
+        updateDetailFavButton(inf);
+      }
+    }
+
+    function updateDetailFavButton(inf) {
+      const btn = document.getElementById("det-fav-btn");
+      btn.classList.toggle("active", favorites.has(inf));
+    }
 
     function haptic(type = 'light') {
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
@@ -416,7 +518,10 @@
       });
       document.getElementById('view-dict').classList.toggle('hidden', tab !== 'dict');
       document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
-      if (tab === 'quiz' && !quizItem) nextQuiz();
+      if (tab === 'quiz') {
+        renderStats();
+        if (!quizItem) nextQuiz();
+      }
     }
 
     function setFilter(filter, el) {
@@ -433,32 +538,45 @@
       const filtered = verbs.filter(v => {
         const matchText = v.inf.includes(q) || v.trans.toLowerCase().includes(q);
         const matchType = currentFilter === 'all' ||
+          (currentFilter === 'fav' && favorites.has(v.inf)) ||
           (currentFilter === 'reg' && v.type === 'reg') ||
           (currentFilter === 'irreg' && v.type === 'irreg') ||
           (currentFilter === 'refl' && v.refl);
         return matchText && matchType;
       });
 
-      container.innerHTML = filtered.map(v => `
-        <div class="verb-card" onclick="openDetail('${v.inf}')">
-          <div>
-            <div class="verb-title">${v.inf}</div>
-            <div class="verb-trans">${v.trans}</div>
+      const emptyText = currentFilter === 'fav'
+        ? 'В избранном пока пусто. Нажмите ★ у нужного глагола.'
+        : 'Ничего не найдено';
+
+      container.innerHTML = filtered.map(v => {
+        const isFav = favorites.has(v.inf);
+        return `
+          <div class="verb-card" onclick="openDetail('${v.inf}')">
+            <div class="verb-main">
+              <div class="verb-title">${v.inf}</div>
+              <div class="verb-trans">${v.trans}</div>
+            </div>
+            <div class="verb-actions">
+              <span class="badge ${v.type === 'irreg' ? 'badge-irreg' : 'badge-reg'}">
+                ${v.type === 'irreg' ? 'Неправ.' : 'Прав.'}
+              </span>
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${v.inf}', event)" title="В избранное">★</button>
+            </div>
           </div>
-          <span class="badge ${v.type === 'irreg' ? 'badge-irreg' : 'badge-reg'}">
-            ${v.type === 'irreg' ? 'Неправ.' : 'Прав.'}
-          </span>
-        </div>
-      `).join('') || '<p style="text-align:center;color:var(--hint);margin-top:20px;">Ничего не найдено</p>';
+        `;
+      }).join('') || `<p style="text-align:center;color:var(--hint);margin-top:20px;">${emptyText}</p>`;
     }
 
     function openDetail(inf) {
       haptic('medium');
       const v = verbs.find(x => x.inf === inf);
+      currentDetailInf = inf;
       document.getElementById('list-section').classList.add('hidden');
       document.getElementById('detail-section').classList.remove('hidden');
       document.getElementById('det-inf').textContent = v.inf;
       document.getElementById('det-trans').textContent = v.trans;
+      updateDetailFavButton(inf);
 
       const tensesHtml = Object.entries(v.tenses).map(([key, forms]) => {
         const meta = tenseNames[key] || { es: key, ru: "" };
@@ -483,8 +601,15 @@
 
     function closeDetail() {
       haptic('light');
+      currentDetailInf = null;
       document.getElementById('detail-section').classList.add('hidden');
       document.getElementById('list-section').classList.remove('hidden');
+    }
+
+    function onTenseFilterChange() {
+      haptic('light');
+      selectedTenseFilter = document.getElementById("q-tense-filter").value;
+      nextQuiz();
     }
 
     function shuffle(arr) {
@@ -504,10 +629,20 @@
     }
 
     function nextQuiz() {
-      const candidates = verbs.filter(v => v.sentences);
+      const candidates = verbs.filter(v => {
+        if (!v.sentences) return false;
+        if (selectedTenseFilter === 'all') {
+          return Object.keys(v.tenses).some(k => v.sentences?.[k]?.length === pronouns.length);
+        }
+        return v.sentences?.[selectedTenseFilter]?.length === pronouns.length && Array.isArray(v.tenses?.[selectedTenseFilter]);
+      });
+
       const v = candidates[Math.floor(Math.random() * candidates.length)];
 
-      const availableTenses = Object.keys(v.tenses).filter(k => v.sentences?.[k]?.length === pronouns.length);
+      const availableTenses = selectedTenseFilter === 'all'
+        ? Object.keys(v.tenses).filter(k => v.sentences?.[k]?.length === pronouns.length)
+        : [selectedTenseFilter];
+
       const tKey = availableTenses[Math.floor(Math.random() * availableTenses.length)];
       const pIdx = Math.floor(Math.random() * pronouns.length);
 
@@ -568,21 +703,28 @@
       const fb = document.getElementById("q-feedback");
       document.getElementById("q-sentence").innerHTML = renderSentence(quizItem.template, quizItem.answer);
 
+      stats.total += 1;
       if (chosen === quizItem.answer) {
+        stats.correct += 1;
+        stats.streak += 1;
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
         fb.textContent = `✅ Верно: ${quizItem.answer}`;
         fb.className = "feedback ok";
       } else {
+        stats.streak = 0;
         btn.classList.add("wrong");
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
         fb.textContent = `❌ Неверно. Правильный вариант: ${quizItem.answer}`;
         fb.className = "feedback err";
       }
 
+      saveStats();
+      renderStats();
       document.getElementById("q-next-btn").classList.remove("hidden");
     }
 
     renderList();
+    renderStats();
   </script>
 </body>
 </html>
